@@ -17,6 +17,9 @@ const nextConfig: NextConfig = {
       { source: "/api/portfolio/:path+", destination: `${AGENT_PAGES}/api/portfolio/:path+` },
       { source: "/api/portfolio-image/:path+", destination: `${AGENT_PAGES}/api/portfolio-image/:path+` },
       { source: "/agent-page/:path+", destination: `${AGENT_PAGES}/agent-page/:path+` },
+      // Other verticals (roofing companies…): same pages, their own path and tracking/vCard API.
+      { source: "/roofing/:slug", destination: `${AGENT_PAGES}/roofing/:slug` },
+      { source: "/api/vertical/:path+", destination: `${AGENT_PAGES}/api/vertical/:path+` },
     ];
   },
 
