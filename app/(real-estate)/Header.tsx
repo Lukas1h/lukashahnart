@@ -3,10 +3,9 @@
 import { useState } from "react";
 
 const links = [
-    { href: "#portfolio", label: "Portfolio" },
-    { href: "#services", label: "Services" },
-    { href: "#areas", label: "Areas" },
-    { href: "#contact", label: "Contact" },
+    { href: "/#portfolio", label: "Portfolio" },
+    { href: "/#services", label: "Services" },
+    { href: "/#areas", label: "Areas" },
 ];
 
 export default function Header() {
@@ -24,7 +23,7 @@ export default function Header() {
                     </span>
                 </a>
 
-                <nav className="hidden items-center gap-10 sm:flex">
+                <nav className="ml-auto mr-8 hidden items-center gap-8 md:gap-10 sm:flex">
                     {links.map((link) => (
                         <a
                             key={link.href}
@@ -36,15 +35,23 @@ export default function Header() {
                     ))}
                 </nav>
 
-                <button
-                    type="button"
-                    onClick={() => setOpen((v) => !v)}
-                    aria-label="Toggle menu"
-                    className="flex h-8 w-8 flex-col items-center justify-center gap-1.5 sm:hidden"
-                >
-                    <span className={`h-px w-6 bg-[#181A1C] transition ${open ? "translate-y-[3.5px] rotate-45" : ""}`} />
-                    <span className={`h-px w-6 bg-[#181A1C] transition ${open ? "-translate-y-[3.5px] -rotate-45" : ""}`} />
-                </button>
+                <div className="flex items-center gap-3 sm:gap-8">
+                    <a
+                        href="/api/area/vcard"
+                        className="inline-flex min-h-11 items-center whitespace-nowrap border border-[#181A1C] px-4 font-outfit text-[10px] font-medium uppercase tracking-[0.25em] text-[#181A1C] transition hover:bg-[#181A1C] hover:text-white sm:px-5 sm:text-xs sm:tracking-[0.3em]"
+                    >
+                        Save contact
+                    </a>
+                    <button
+                        type="button"
+                        onClick={() => setOpen((v) => !v)}
+                        aria-label="Toggle menu"
+                        className="flex h-11 w-8 flex-col items-center justify-center gap-1.5 sm:hidden"
+                    >
+                        <span className={`h-px w-6 bg-[#181A1C] transition ${open ? "translate-y-[3.5px] rotate-45" : ""}`} />
+                        <span className={`h-px w-6 bg-[#181A1C] transition ${open ? "-translate-y-[3.5px] -rotate-45" : ""}`} />
+                    </button>
+                </div>
             </div>
 
             {open && (

@@ -20,12 +20,12 @@ export default async function RecentListings() {
     const listings = await getListings();
     if (listings.length === 0) return null;
     return (
-        <section id="listings" className="w-full scroll-mt-24 bg-white px-4 pb-20 md:pb-28">
+        <section id="listings" className="w-full scroll-mt-24 bg-white px-4 pb-12 md:pb-16">
             <div className="mx-auto max-w-5xl">
                 <p className="mb-3 text-center font-outfit text-xs font-medium uppercase tracking-[0.4em] text-[#995000]">
                     Listings
                 </p>
-                <h2 className="mb-12 text-center font-heading text-3xl font-bold tracking-tight text-[#181A1C] md:mb-16 md:text-4xl">
+                <h2 className="mb-8 text-center font-heading text-3xl font-bold tracking-tight text-[#181A1C] md:mb-10 md:text-4xl">
                     Recent Listings
                 </h2>
                 <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-4">

@@ -19,7 +19,7 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.lukashahn.media"),
-  title: "Hahn Media | Real Estate Photography & Video in Oregon, SW Washington & Sacramento",
+  title: "Real Estate Photography & Video in Oregon, WA & Sacramento | Hahn Media",
   description,
   alternates: {
     canonical: "/",
@@ -32,12 +32,12 @@ export const metadata: Metadata = {
     url: "/",
     siteName: "Hahn Media",
     locale: "en_US",
-    title: "Hahn Media | Real Estate Photography & Video in Oregon, SW Washington & Sacramento",
+    title: "Real Estate Photography & Video in Oregon, WA & Sacramento | Hahn Media",
     description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hahn Media | Real Estate Photography & Video in Oregon, SW Washington & Sacramento",
+    title: "Real Estate Photography & Video in Oregon, WA & Sacramento | Hahn Media",
     description,
   },
 };

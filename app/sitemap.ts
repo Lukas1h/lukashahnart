@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { AREAS } from "@/lib/areas";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -14,5 +15,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.5,
     },
+    {
+      url: "https://www.lukashahn.media/videos",
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    ...AREAS.map((a) => ({
+      url: `https://www.lukashahn.media/${a}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+    })),
   ];
 }

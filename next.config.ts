@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { AREAS } from "./lib/areas";
 
 // Agent pages (personal portfolio links) live in the LeadFinder app, which
 // serves them at r.lukashahn.media. These forward them so the link Lukas texts
@@ -7,9 +8,13 @@ import type { NextConfig } from "next";
 // site's /_next (Next.js multi-zones). Each path below is one the agent page
 // loads: its JS/CSS/fonts, visit tracking, the vCard, listing and before/after
 // photos, and its stock portfolio photos.
-const AGENT_PAGES = "https://r.lukashahn.media";
+// AGENT_PAGES_ORIGIN=http://localhost:3000 in .env.local points local dev at a local LeadFinder.
+const AGENT_PAGES = process.env.AGENT_PAGES_ORIGIN || "https://r.lukashahn.media";
 
 const nextConfig: NextConfig = {
+  // The home page's portfolio is the agent page's (LeadFinder public/agent-page/), optimized here.
+  images: { remotePatterns: [{ protocol: "https", hostname: "r.lukashahn.media", pathname: "/agent-page/**" }] },
+
   async rewrites() {
     return [
       { source: "/portfolio/:slug", destination: `${AGENT_PAGES}/portfolio/:slug` },
@@ -17,6 +22,9 @@ const nextConfig: NextConfig = {
       { source: "/api/portfolio/:path+", destination: `${AGENT_PAGES}/api/portfolio/:path+` },
       { source: "/api/portfolio-image/:path+", destination: `${AGENT_PAGES}/api/portfolio-image/:path+` },
       { source: "/agent-page/:path+", destination: `${AGENT_PAGES}/agent-page/:path+` },
+      // Public area pages for search (LeadFinder's lib/areaPages.ts; keep AREAS in sync with it).
+      ...AREAS.map((a) => ({ source: `/${a}`, destination: `${AGENT_PAGES}/area/${a}` })),
+      { source: "/api/area/:path+", destination: `${AGENT_PAGES}/api/area/:path+` },
       // Other verticals (roofing companies…): same pages, their own path and tracking/vCard API.
       { source: "/roofing/:slug", destination: `${AGENT_PAGES}/roofing/:slug` },
       { source: "/api/vertical/:path+", destination: `${AGENT_PAGES}/api/vertical/:path+` },
