@@ -253,7 +253,7 @@ export default function Home() {
                                     value="76fb51e4-bfef-47ce-87c7-d8862570713a"
                                 />
                                 <input type="hidden" name="subject" value="New Submission" />
-                                <input type="hidden" name="redirect" value="https://lukashahn.art/thanks"></input>
+                                <input type="hidden" name="redirect" value="https://www.lukashahn.media/thanks"></input>
 
                                 <div>
                                     <label className="block text-sm font-outfit  text-[#403933] opacity-60 mb-1">

@@ -15,11 +15,11 @@ const outfit = Outfit({
 });
 
 const description =
-  "Real estate photography, cinematic walkthrough video, drone photography, and floor plans for agents in Eugene and Roseburg, Oregon. Photos delivered in 24 hours.";
+  "Real estate photography, cinematic walkthrough video, drone photography, and floor plans for agents across Oregon — Portland, Eugene, Salem, Bend, Medford, Roseburg and the Oregon Coast — plus Vancouver, Washington and Sacramento, California. Photos delivered in 24 hours.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.lukashahn.art"),
-  title: "Hahn Media | Real Estate Photography & Video in Eugene & Roseburg, Oregon",
+  metadataBase: new URL("https://www.lukashahn.media"),
+  title: "Hahn Media | Real Estate Photography & Video in Oregon, SW Washington & Sacramento",
   description,
   alternates: {
     canonical: "/",
@@ -32,12 +32,12 @@ export const metadata: Metadata = {
     url: "/",
     siteName: "Hahn Media",
     locale: "en_US",
-    title: "Hahn Media | Real Estate Photography & Video in Eugene & Roseburg, Oregon",
+    title: "Hahn Media | Real Estate Photography & Video in Oregon, SW Washington & Sacramento",
     description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hahn Media | Real Estate Photography & Video in Eugene & Roseburg, Oregon",
+    title: "Hahn Media | Real Estate Photography & Video in Oregon, SW Washington & Sacramento",
     description,
   },
 };

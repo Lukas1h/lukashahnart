@@ -26,6 +26,15 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      // The business moved from lukashahn.art to lukashahn.media (2026-11):
+      // every old URL 301s to the same path on the new domain so Google
+      // transfers rankings (Search Console's Change of Address needs this).
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "(?:www\\.)?lukashahn\\.art" }],
+        destination: "https://www.lukashahn.media/:path*",
+        permanent: true,
+      },
       {
         source: "/real-estate",
         destination: "/",

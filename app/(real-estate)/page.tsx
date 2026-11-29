@@ -35,7 +35,7 @@ const gridBottom: Photo[] = [
     photo("18", "Exterior of gray-green house with covered porch and leaf-covered yard"),
 ];
 
-const photoAlt = (alt: string) => `${alt} — real estate photography by Hahn Media, Oregon`;
+const photoAlt = (alt: string) => `${alt} — real estate photography by Hahn Media`;
 
 function FeaturePhoto({ photo, priority = false }: { photo: Photo; priority?: boolean }) {
     return (
@@ -72,14 +72,15 @@ function PhotoGrid({ photos }: { photos: Photo[] }) {
 
 const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "@id": "https://www.lukashahn.art/#business",
+    "@type": "ProfessionalService",
+    "@id": "https://www.lukashahn.media/#business",
     name: "Hahn Media",
     description:
-        "Real estate photography, cinematic walkthrough video, drone photography, and floor plans for agents in Eugene and Roseburg, Oregon.",
-    url: "https://www.lukashahn.art",
-    image: "https://www.lukashahn.art/real-estate/gallery/01.jpg",
-    email: "lukas@lukashahn.art",
+        "Real estate photography, cinematic walkthrough video, drone photography, and floor plans for agents across Oregon, Southwest Washington and the Sacramento area.",
+    url: "https://www.lukashahn.media",
+    image: "https://www.lukashahn.media/real-estate/gallery/01.jpg",
+    logo: "https://www.lukashahn.media/favicon.svg",
+    email: "lukas@lukashahn.media",
     telephone: "+1-541-430-3372",
     priceRange: "$300–$700",
     founder: { "@type": "Person", name: "Lukas Hahn" },
@@ -92,8 +93,21 @@ const jsonLd = {
         addressCountry: "US",
     },
     areaServed: [
-        { "@type": "City", name: "Eugene, Oregon" },
-        { "@type": "City", name: "Roseburg, Oregon" },
+        { "@type": "State", name: "Oregon" },
+        { "@type": "City", name: "Portland", containedInPlace: { "@type": "State", name: "Oregon" } },
+        { "@type": "City", name: "Eugene", containedInPlace: { "@type": "State", name: "Oregon" } },
+        { "@type": "City", name: "Springfield", containedInPlace: { "@type": "State", name: "Oregon" } },
+        { "@type": "City", name: "Salem", containedInPlace: { "@type": "State", name: "Oregon" } },
+        { "@type": "City", name: "Corvallis", containedInPlace: { "@type": "State", name: "Oregon" } },
+        { "@type": "City", name: "Bend", containedInPlace: { "@type": "State", name: "Oregon" } },
+        { "@type": "City", name: "Medford", containedInPlace: { "@type": "State", name: "Oregon" } },
+        { "@type": "City", name: "Roseburg", containedInPlace: { "@type": "State", name: "Oregon" } },
+        { "@type": "City", name: "Grants Pass", containedInPlace: { "@type": "State", name: "Oregon" } },
+        { "@type": "City", name: "Vancouver", containedInPlace: { "@type": "State", name: "Washington" } },
+        { "@type": "City", name: "Sacramento", containedInPlace: { "@type": "State", name: "California" } },
+        { "@type": "AdministrativeArea", name: "Oregon Coast" },
+        { "@type": "AdministrativeArea", name: "Clark County, Washington" },
+        { "@type": "AdministrativeArea", name: "Sacramento County, California" },
     ],
     makesOffer: [
         { name: "Interior / Exterior Photography", price: "300" },
@@ -121,7 +135,7 @@ export default function Home() {
             {/* Cinematic headline */}
             <section className="w-full px-4 pt-32 pb-8 text-center md:pt-40">
                 <h1 className="mb-3 font-outfit text-xs font-medium uppercase tracking-[0.4em] text-[#995000]">
-                    Real Estate Photography &amp; Video in Eugene &amp; Roseburg, Oregon
+                    Real Estate Photography &amp; Video Across Oregon, SW Washington &amp; Sacramento
                 </h1>
                 <p className="mx-auto max-w-2xl font-heading text-3xl font-bold leading-tight tracking-tight text-[#D67F1F] md:text-4xl">
                     Cinematic media that sells listings quicker.
@@ -290,11 +304,54 @@ export default function Home() {
                             <p className="whitespace-nowrap font-heading text-2xl font-bold text-[#181A1C]">$700</p>
                         </div>
                     </div>
+                    <p className="mt-4 font-outfit text-xs uppercase tracking-[0.15em] text-[#181A1C]/60">Pricing may vary by area.</p>
+                </div>
+            </section>
+
+            {/* Service Areas */}
+            <section id="areas" className="w-full scroll-mt-24 bg-[#F9F4F1] px-4 pt-16 pb-20 md:pb-28 md:pt-20">
+                <div className="mx-auto max-w-5xl">
+                    <p className="mb-3 text-center font-outfit text-xs font-medium uppercase tracking-[0.4em] text-[#995000]">
+                        Service Areas
+                    </p>
+                    <h2 className="mb-6 text-center font-heading text-3xl font-bold tracking-tight text-[#181A1C] md:text-4xl">
+                        Where I Shoot
+                    </h2>
+                    <p className="mx-auto mb-12 max-w-2xl text-center font-outfit text-base text-[#181A1C]/80 sm:text-lg md:mb-16">
+                        Based in Southern Oregon, shooting listings across the state and beyond. Photos delivered in 24 hours, wherever the listing is.
+                    </p>
+
+                    <div className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+                        {[
+                            { region: "Portland Metro & SW Washington", towns: "Portland, Beaverton, Hillsboro, Lake Oswego, Oregon City, Gresham, Vancouver WA, Camas" },
+                            { region: "Willamette Valley", towns: "Eugene, Springfield, Salem, Corvallis, Albany, McMinnville" },
+                            { region: "Southern Oregon", towns: "Roseburg, Medford, Grants Pass, Ashland, Klamath Falls" },
+                            { region: "Central Oregon", towns: "Bend, Redmond, Sisters, Sunriver" },
+                            { region: "Oregon Coast", towns: "Astoria, Seaside, Cannon Beach, Tillamook, Lincoln City, Newport, Florence, Coos Bay" },
+                            { region: "Sacramento, California", towns: "Sacramento, Roseville, Folsom, Elk Grove, Davis" },
+                        ].map(({ region, towns }) => (
+                            <div key={region} className="border-t border-[#181A1C]/15 pt-6">
+                                <div className="flex items-baseline gap-3">
+                                    <span className="h-[6px] w-[6px] flex-shrink-0 bg-[#D67F1F]" />
+                                    <h3 className="font-heading text-lg font-bold text-[#181A1C]">{region}</h3>
+                                </div>
+                                <p className="mt-3 font-outfit text-sm leading-relaxed text-[#181A1C]/70 sm:text-base">{towns}</p>
+                            </div>
+                        ))}
+                    </div>
+
+                    <p className="mt-14 text-center font-outfit text-sm text-[#181A1C]/70 sm:text-base">
+                        Don&apos;t see your town?{" "}
+                        <a href="#contact" className="text-[#995000] underline underline-offset-4 hover:text-[#D67F1F]">
+                            Reach out
+                        </a>{" "}
+                        &mdash; I probably cover it.
+                    </p>
                 </div>
             </section>
 
             {/* Did You Know */}
-            <section className="w-full bg-[#F9F4F1] px-4 py-20 md:py-28">
+            <section className="w-full bg-white px-4 py-20 md:py-28">
                 <div className="mx-auto max-w-3xl">
                     <p className="mb-3 text-center font-outfit text-xs font-medium uppercase tracking-[0.4em] text-[#995000]">
                         Did You Know
@@ -328,7 +385,7 @@ export default function Home() {
             </section>
 
             {/* Contact */}
-            <section id="contact" className="w-full scroll-mt-24 bg-white px-4 pb-24 pt-16 md:pb-32 md:pt-20">
+            <section id="contact" className="w-full scroll-mt-24 border-t border-[#181A1C]/10 bg-white px-4 pb-24 pt-16 md:pb-32 md:pt-20">
                 <div className="mx-auto max-w-4xl">
                     <p className="mb-3 text-center font-outfit text-xs font-medium uppercase tracking-[0.4em] text-[#995000]">
                         Get In Touch
@@ -346,7 +403,7 @@ export default function Home() {
                             <div className="mt-10 divide-y divide-[#181A1C]/15 border-y border-[#181A1C]/15">
                                 <div className="flex items-baseline justify-between gap-6 py-5">
                                     <p className="font-outfit text-xs uppercase tracking-[0.2em] text-[#181A1C]/60">Email</p>
-                                    <a href="mailto:lukas@lukashahn.art" className="font-outfit text-[#181A1C] transition hover:text-[#D67F1F]">lukas@lukashahn.art</a>
+                                    <a href="mailto:lukas@lukashahn.media" className="font-outfit text-[#181A1C] transition hover:text-[#D67F1F]">lukas@lukashahn.media</a>
                                 </div>
                                 <div className="flex items-baseline justify-between gap-6 py-5">
                                     <p className="font-outfit text-xs uppercase tracking-[0.2em] text-[#181A1C]/60">Phone</p>
@@ -354,7 +411,7 @@ export default function Home() {
                                 </div>
                                 <div className="flex items-baseline justify-between gap-6 py-5">
                                     <p className="font-outfit text-xs uppercase tracking-[0.2em] text-[#181A1C]/60">Location</p>
-                                    <p className="font-outfit text-[#181A1C]">Roseburg &amp; Eugene, Oregon</p>
+                                    <p className="font-outfit text-[#181A1C]">All of Oregon, SW Washington &amp; Sacramento</p>
                                 </div>
                                 <div className="flex items-baseline justify-between gap-6 py-5">
                                     <p className="font-outfit text-xs uppercase tracking-[0.2em] text-[#181A1C]/60">Reviews</p>
@@ -374,7 +431,7 @@ export default function Home() {
                                 value="76fb51e4-bfef-47ce-87c7-d8862570713a"
                             />
                             <input type="hidden" name="subject" value="New Submission" />
-                            <input type="hidden" name="redirect" value="https://lukashahn.art/thanks" />
+                            <input type="hidden" name="redirect" value="https://www.lukashahn.media/thanks" />
 
                             <div>
                                 <label className="mb-1 block font-outfit text-xs uppercase tracking-[0.2em] text-[#181A1C]/60">
