@@ -31,6 +31,12 @@ const p: Photo[] = (
     ] as const
 ).map(([key, alt]) => ({ src: `https://r.lukashahn.media/agent-page/${key}.jpg`, alt }));
 
+// First full-width image: two of Lukas's flyers on a table (print media). p[9] is left out.
+const FLYERS_MOCKUP: Photo = {
+    src: "https://r.lukashahn.media/agent-page/flyers-mockup.jpg",
+    alt: "Two custom real estate listing flyers printed on a wood table",
+};
+
 const photoAlt = (alt: string) => `${alt} — real estate photography by Hahn Media`;
 
 const VCARD = "/api/area/vcard";
@@ -183,9 +189,9 @@ export default function Home() {
                     </div>
                     <div className="mt-2 flex flex-col gap-2 sm:mt-3 sm:gap-3">
                         <PhotoGrid photos={p.slice(1, 9)} priority />
-                        <FeaturePhoto photo={p[0]} />
+                        <FeaturePhoto photo={FLYERS_MOCKUP} />
                         <PhotoGrid photos={p.slice(10, 18)} />
-                        <FeaturePhoto photo={p[9]} />
+                        <FeaturePhoto photo={p[0]} />
                     </div>
                 </div>
             </section>
