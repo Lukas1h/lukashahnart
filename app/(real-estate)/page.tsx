@@ -100,7 +100,7 @@ const jsonLd = {
         { "@type": "AdministrativeArea", name: "Clark County, Washington" },
         { "@type": "AdministrativeArea", name: "Sacramento County, California" },
     ],
-    knowsAbout: ["Real estate photography", "Real estate video", "Drone photography", "Floor plans", "Virtual staging"],
+    knowsAbout: ["Real estate photography", "Real estate video", "Drone photography", "Floor plans", "Virtual staging", "Print media"],
     hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Real estate media",
@@ -110,6 +110,7 @@ const jsonLd = {
             "Cinematic Walkthrough Video",
             "Social Media Reels",
             "Floor Plans",
+            "Custom Flyers",
         ].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, serviceType: "Real estate photography and video" } })),
     },
 };
@@ -266,6 +267,7 @@ export default function Home() {
                             "Cinematic Walkthrough Video",
                             "Social Media Reels",
                             "Floor Plans",
+                            "Custom Flyers",
                         ].map((service) => (
                             <div key={service} className="flex items-baseline gap-3">
                                 <span className="h-[6px] w-[6px] flex-shrink-0 bg-[#D67F1F]" />
