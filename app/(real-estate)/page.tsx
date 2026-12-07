@@ -191,7 +191,11 @@ export default function Home() {
             <section id="portfolio" className="w-full scroll-mt-24 bg-white px-4 pb-12 md:pb-16">
                 <div className="mx-auto max-w-5xl">
                     <div className="relative aspect-video w-full overflow-hidden bg-[#F9F4F1]">
-                        <HeroVideo videoId="NVY-MTRMcPA" title="Summit Sky" />
+                        <HeroVideo
+                            src="https://tlsowjhy8o8pcgzv.public.blob.vercel-storage.com/agent-page/video/summit-W66dQpoAjQ1jYaKOQy86QRpwO0TxWZ.mp4"
+                            poster="https://tlsowjhy8o8pcgzv.public.blob.vercel-storage.com/agent-page/video/summit-zW9Iy0d3hmmQe2OcnPBTxFIN9s2wj8.jpg"
+                            title="Summit Sky"
+                        />
                     </div>
                     <div className="mt-2 flex flex-col gap-2 sm:mt-3 sm:gap-3">
                         <PhotoGrid photos={p.slice(1, 9)} priority />

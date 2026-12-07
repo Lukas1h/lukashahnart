@@ -132,3 +132,13 @@
     @apply font-sans;
   }
 }
+/* Hero video: never show the browser's own play/controls overlay (iOS shows a
+   play button when autoplay is blocked, e.g. Low Power Mode). */
+video.bare-video::-webkit-media-controls,
+video.bare-video::-webkit-media-controls-panel,
+video.bare-video::-webkit-media-controls-overlay-play-button,
+video.bare-video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+  opacity: 0 !important;
+}

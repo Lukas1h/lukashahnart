@@ -1,87 +1,48 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
-declare global {
-    interface Window {
-        YT: any;
-        onYouTubeIframeAPIReady: (() => void) | undefined;
-    }
-}
-
-export default function HeroVideo({ videoId, title }: { videoId: string; title: string }) {
-    const iframeId = "hero-video-player";
-    const playerRef = useRef<any>(null);
-    const [muted, setMuted] = useState(true);
-
+/**
+ * The hero video as a plain muted, looping, inline <video> of the self-hosted
+ * file (same one the agent portfolio pages use), so there's no YouTube title
+ * bar, logo or play button at any point. The poster shows until the first
+ * frame is ready. If the browser blocks autoplay (iOS Low Power Mode), its
+ * play button is hidden (globals.css, .bare-video) and playback is retried on
+ * the first touch or scroll.
+ */
+export default function HeroVideo({ src, poster, title }: { src: string; poster: string; title: string }) {
+    const ref = useRef<HTMLVideoElement>(null);
     useEffect(() => {
-        function createPlayer() {
-            playerRef.current = new window.YT.Player(iframeId, {
-                events: {
-                    onReady: () => {},
-                },
-            });
-        }
-
-        if (window.YT && window.YT.Player) {
-            createPlayer();
-            return;
-        }
-
-        const existingCallback = window.onYouTubeIframeAPIReady;
-        window.onYouTubeIframeAPIReady = () => {
-            existingCallback?.();
-            createPlayer();
+        const v = ref.current;
+        if (!v) return;
+        const tryPlay = () => {
+            v.muted = true;
+            v.play().catch(() => {});
         };
-
-        if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
-            const script = document.createElement("script");
-            script.src = "https://www.youtube.com/iframe_api";
-            document.body.appendChild(script);
-        }
+        tryPlay();
+        const events = ["touchstart", "scroll", "click"] as const;
+        const onFirst = () => {
+            tryPlay();
+            if (!v.paused) events.forEach((e) => window.removeEventListener(e, onFirst));
+        };
+        events.forEach((e) => window.addEventListener(e, onFirst, { passive: true }));
+        return () => events.forEach((e) => window.removeEventListener(e, onFirst));
     }, []);
-
-    const toggleMute = () => {
-        const player = playerRef.current;
-        if (!player) return;
-
-        if (muted) {
-            player.unMute();
-            player.setVolume(100);
-            setMuted(false);
-        } else {
-            player.mute();
-            setMuted(true);
-        }
-    };
-
     return (
-        <>
-            <iframe
-                id={iframeId}
-                src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&controls=0&modestbranding=1&showinfo=0&rel=0&iv_load_policy=3&disablekb=1&playsinline=1&enablejsapi=1`}
-                title={title}
-                allow="autoplay; encrypted-media; picture-in-picture"
-                className="pointer-events-none absolute inset-0 h-full w-full"
-            />
-            <button
-                type="button"
-                onClick={toggleMute}
-                aria-label={muted ? "Unmute video" : "Mute video"}
-                className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full border border-[#F9F4F1]/70 bg-black/30 backdrop-blur-sm transition hover:border-[#F9F4F1] hover:bg-black/50"
-            >
-                {muted ? (
-                    <svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-[#F9F4F1]" strokeWidth={1.5}>
-                        <path d="M4 9v6h4l5 5V4L8 9H4z" strokeLinejoin="round" />
-                        <path d="M16 9l5 6M21 9l-5 6" strokeLinecap="round" />
-                    </svg>
-                ) : (
-                    <svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-[#F9F4F1]" strokeWidth={1.5}>
-                        <path d="M4 9v6h4l5 5V4L8 9H4z" strokeLinejoin="round" />
-                        <path d="M16 8a5 5 0 010 8M19 5a9 9 0 010 14" strokeLinecap="round" />
-                    </svg>
-                )}
-            </button>
-        </>
+        <video
+            ref={ref}
+            src={src}
+            poster={poster}
+            title={title}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            disablePictureInPicture
+            disableRemotePlayback
+            controls={false}
+            className="bare-video pointer-events-none absolute inset-0 h-full w-full object-cover"
+        />
     );
 }
