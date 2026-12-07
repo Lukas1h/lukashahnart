@@ -48,7 +48,7 @@ export default function VideosPage() {
                             href="/api/area/vcard"
                             className="inline-flex min-h-14 w-full max-w-[380px] items-center justify-center border border-[#181A1C] bg-[#181A1C] font-outfit text-[14px] font-medium uppercase tracking-[0.3em] text-white transition hover:bg-white hover:text-[#181A1C]"
                         >
-                            Save my contact
+                            Save our contact
                         </a>
                         <a href="/" className="mt-6 font-outfit text-xs font-medium uppercase tracking-[0.2em] text-[#995000] transition hover:text-[#D67F1F]">
                             &larr; Back to home

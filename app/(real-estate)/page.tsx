@@ -216,7 +216,7 @@ export default function Home() {
                         Service Areas
                     </p>
                     <h2 className="mb-6 text-center font-heading text-3xl font-bold tracking-tight text-[#181A1C] md:text-4xl">
-                        Where I Shoot
+                        Where We Shoot
                     </h2>
                     <p className="mx-auto mb-12 max-w-2xl text-center font-outfit text-base text-[#181A1C]/80 sm:text-lg md:mb-10">
                         Based in Southern Oregon, shooting listings across the state and beyond. Photos delivered in 24 hours, wherever the listing is.
