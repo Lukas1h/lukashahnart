@@ -6,6 +6,8 @@ const links = [
     { href: "/#portfolio", label: "Portfolio" },
     { href: "/#services", label: "Services" },
     { href: "/#areas", label: "Areas" },
+    // Secondary to Save contact (the page's call to action): the booking form, served by LeadFinder.
+    { href: "/book", label: "Book" },
 ];
 
 export default function Header() {
@@ -35,21 +37,13 @@ export default function Header() {
                     ))}
                 </nav>
 
-                <div className="flex items-center gap-2 sm:gap-8">
-                    <div className="flex items-center gap-2 sm:gap-3">
-                    <a
-                        href="/book"
-                        className="inline-flex min-h-11 items-center whitespace-nowrap border border-[#181A1C] bg-[#181A1C] px-3 font-outfit text-[10px] font-medium uppercase tracking-[0.2em] text-white transition hover:bg-white hover:text-[#181A1C] sm:px-5 sm:text-xs sm:tracking-[0.3em]"
-                    >
-                        Book
-                    </a>
+                <div className="flex items-center gap-3 sm:gap-8">
                     <a
                         href="/api/area/vcard"
-                        className="inline-flex min-h-11 items-center whitespace-nowrap border border-[#181A1C] px-3 font-outfit text-[10px] font-medium uppercase tracking-[0.2em] text-[#181A1C] transition hover:bg-[#181A1C] hover:text-white sm:px-5 sm:text-xs sm:tracking-[0.3em]"
+                        className="inline-flex min-h-11 items-center whitespace-nowrap border border-[#181A1C] px-4 font-outfit text-[10px] font-medium uppercase tracking-[0.25em] text-[#181A1C] transition hover:bg-[#181A1C] hover:text-white sm:px-5 sm:text-xs sm:tracking-[0.3em]"
                     >
-                        Save<span className="hidden sm:inline">&nbsp;contact</span>
+                        Save contact
                     </a>
-                    </div>
                     <button
                         type="button"
                         onClick={() => setOpen((v) => !v)}
@@ -74,20 +68,6 @@ export default function Header() {
                             {link.label}
                         </a>
                     ))}
-                    <a
-                        href="/book"
-                        onClick={() => setOpen(false)}
-                        className="py-3 font-outfit text-sm font-medium uppercase tracking-[0.2em] text-[#995000]"
-                    >
-                        Book a shoot
-                    </a>
-                    <a
-                        href="/api/area/vcard"
-                        onClick={() => setOpen(false)}
-                        className="py-3 font-outfit text-sm font-medium uppercase tracking-[0.2em] text-[#181A1C]"
-                    >
-                        Save contact
-                    </a>
                 </nav>
             )}
         </header>
