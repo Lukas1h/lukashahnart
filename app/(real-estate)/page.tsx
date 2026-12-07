@@ -219,7 +219,7 @@ export default function Home() {
                         Where We Shoot
                     </h2>
                     <p className="mx-auto mb-12 max-w-2xl text-center font-outfit text-base text-[#181A1C]/80 sm:text-lg md:mb-10">
-                        Shooting listings across Oregon, Southwest Washington and Sacramento. Photos delivered in 24 hours, wherever the listing is.
+                        Shooting listings across the West Coast. Photos delivered in 24 hours, wherever the listing is.
                     </p>
 
                     <div className="grid grid-cols-1 gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
