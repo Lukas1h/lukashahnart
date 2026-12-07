@@ -18,6 +18,10 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       { source: "/portfolio/:slug", destination: `${AGENT_PAGES}/portfolio/:slug` },
+      // The booking form (LeadFinder src/app/book) and its submit: agent pages,
+      // area pages and this site's Book buttons all link to /book.
+      { source: "/book", destination: `${AGENT_PAGES}/book` },
+      { source: "/api/book", destination: `${AGENT_PAGES}/api/book` },
       { source: "/lf/:path+", destination: `${AGENT_PAGES}/lf/:path+` },
       { source: "/api/portfolio/:path+", destination: `${AGENT_PAGES}/api/portfolio/:path+` },
       { source: "/api/portfolio-image/:path+", destination: `${AGENT_PAGES}/api/portfolio-image/:path+` },
