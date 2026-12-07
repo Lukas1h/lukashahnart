@@ -27,6 +27,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    {
+      url: "https://www.lukashahn.media/privacy",
+      lastModified: new Date(),
+      changeFrequency: "yearly",
+      priority: 0.2,
+    },
     ...AREAS.map((a) => ({
       url: `https://www.lukashahn.media/${a}`,
       lastModified: new Date(),
