@@ -51,6 +51,12 @@ export default function RealEstate2Layout({
     <html lang="en" className={`${notoSerif.variable} ${outfit.variable} antialiased scroll-smooth`}>
       <body className="min-h-screen bg-white text-[#181A1C] font-outfit">
         {children}
+        <footer className="w-full border-t border-[#181A1C]/10 px-4 py-7 text-center font-outfit text-[13px] text-[#181A1C]/50">
+          <p>
+            <span className="italic">&ldquo;Commit to the Lord whatever you do, and he will establish your plans.&rdquo;</span> Proverbs 16:3
+          </p>
+          <p className="mt-2">Hahn Media · Lukas Hahn</p>
+        </footer>
         <Analytics />
       </body>
     </html>
