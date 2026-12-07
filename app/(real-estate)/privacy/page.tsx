@@ -125,7 +125,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
                 <br />
                 Email: <a href="mailto:lukas@lukashahn.media">lukas@lukashahn.media</a>
                 <br />
-                Phone / text: <a href="tel:+15414303372">(541) 430-3372</a>
+                Phone / text: <a href="tel:+19714803552">(971) 480-3552</a>
             </p>
         ),
     },

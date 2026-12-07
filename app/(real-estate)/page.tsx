@@ -79,7 +79,7 @@ const jsonLd = {
     image: "https://www.lukashahn.media/real-estate/gallery/01.jpg",
     logo: "https://www.lukashahn.media/favicon.svg",
     email: "lukas@lukashahn.media",
-    telephone: "+1-541-430-3372",
+    telephone: "+1-971-480-3552",
     founder: { "@type": "Person", name: "Lukas Hahn" },
     hasMap: "https://maps.google.com/?cid=15332850986364745694",
     sameAs: ["https://maps.google.com/?cid=15332850986364745694"],
@@ -331,8 +331,8 @@ export default function Home() {
                     </a>
                     <p className="mt-5 font-outfit text-sm text-[#181A1C]/60">
                         Rather text?{" "}
-                        <a href="sms:+15414303372" className="text-[#995000] underline underline-offset-4 hover:text-[#D67F1F]">
-                            (541) 430-3372
+                        <a href="sms:+19714803552" className="text-[#995000] underline underline-offset-4 hover:text-[#D67F1F]">
+                            (971) 480-3552
                         </a>
                     </p>
                 </div>
