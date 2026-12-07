@@ -179,6 +179,12 @@ export default function Home() {
                 <h1 className="mx-auto max-w-3xl font-heading text-3xl font-bold leading-[1.15] tracking-tight text-[#181A1C] md:text-5xl">
                     Real Estate Photography &amp; Video
                 </h1>
+                <a
+                    href="/book"
+                    className="mt-7 inline-flex min-h-14 w-full max-w-[320px] items-center justify-center border border-[#181A1C] bg-[#181A1C] font-outfit text-[14px] font-medium uppercase tracking-[0.3em] text-white transition hover:bg-white hover:text-[#181A1C]"
+                >
+                    Book a shoot
+                </a>
             </section>
 
             {/* Hero video + photo portfolio */}
@@ -298,37 +304,33 @@ export default function Home() {
                 </div>
             </section>
 
-            {/* Save Contact */}
+            {/* Book (the website's call to action; Save contact is the secondary) */}
             <section id="save-contact" className="w-full scroll-mt-24 border-t border-[#181A1C]/10 bg-white px-4 py-12 md:py-16">
                 <div className="mx-auto flex max-w-xl flex-col items-center text-center">
                     <h2 className="font-heading text-3xl font-bold tracking-tight text-[#181A1C] md:text-4xl">
-                        Save my contact for your next listing
+                        Book your next listing
                     </h2>
                     <p className="mt-5 font-outfit text-base text-[#181A1C]/75 sm:text-lg">
-                        Give me a call or text when you&apos;ve got something coming up.
+                        Takes a minute. Pick the days that work and we&apos;ll confirm your time.
                     </p>
                     <a
-                        href={VCARD}
+                        href="/book"
                         className="mt-7 inline-flex min-h-14 w-full max-w-[380px] items-center justify-center border border-[#181A1C] bg-[#181A1C] font-outfit text-[14px] font-medium uppercase tracking-[0.3em] text-white transition hover:bg-white hover:text-[#181A1C]"
                     >
-                        Save my contact
+                        Book a shoot
                     </a>
-                    <div className="mt-6 flex w-full max-w-[380px] items-center gap-4 border border-[#181A1C]/10 bg-white px-5 py-4 text-left shadow-[0_6px_24px_rgba(0,0,0,0.08)]">
-                        <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-[#D67F1F] font-outfit text-base font-medium text-white">
-                            LH
-                        </div>
-                        <div className="min-w-0">
-                            <p className="font-outfit text-base font-medium text-[#181A1C]">Lukas Hahn</p>
-                            <p className="font-outfit text-xs text-[#181A1C]/60">Hahn Media &middot; Real estate photo &amp; video</p>
-                            <p className="mt-0.5 font-outfit text-sm text-[#181A1C]">(541) 430-3372</p>
-                        </div>
-                    </div>
                     <a
-                        href="sms:+15414303372"
+                        href={VCARD}
                         className="mt-4 inline-flex min-h-14 w-full max-w-[380px] items-center justify-center border border-[#181A1C] bg-white font-outfit text-[14px] font-medium uppercase tracking-[0.3em] text-[#181A1C] transition hover:bg-[#181A1C] hover:text-white"
                     >
-                        Text me
+                        Save contact
                     </a>
+                    <p className="mt-5 font-outfit text-sm text-[#181A1C]/60">
+                        Rather text?{" "}
+                        <a href="sms:+15414303372" className="text-[#995000] underline underline-offset-4 hover:text-[#D67F1F]">
+                            (541) 430-3372
+                        </a>
+                    </p>
                 </div>
             </section>
 
