@@ -55,7 +55,12 @@ export default function RealEstate2Layout({
           <p>
             <span className="italic">&ldquo;Commit to the Lord whatever you do, and he will establish your plans.&rdquo;</span> Proverbs 16:3
           </p>
-          <p className="mt-2">Hahn Media · Lukas Hahn</p>
+          <p className="mt-2">
+            Hahn Media · Lukas Hahn ·{" "}
+            <a href="https://www.instagram.com/hahn__media" target="_blank" rel="noopener" className="underline-offset-4 hover:text-[#181A1C] hover:underline">
+              @hahn__media
+            </a>
+          </p>
         </footer>
         <Analytics />
       </body>

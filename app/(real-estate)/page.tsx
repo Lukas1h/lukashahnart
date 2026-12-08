@@ -82,7 +82,7 @@ const jsonLd = {
     telephone: "+1-971-480-3552",
     founder: { "@type": "Person", name: "Lukas Hahn" },
     hasMap: "https://maps.google.com/?cid=15332850986364745694",
-    sameAs: ["https://maps.google.com/?cid=15332850986364745694"],
+    sameAs: ["https://maps.google.com/?cid=15332850986364745694", "https://www.instagram.com/hahn__media"],
     address: {
         "@type": "PostalAddress",
         addressLocality: "Roseburg",
