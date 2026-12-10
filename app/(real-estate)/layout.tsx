@@ -15,7 +15,7 @@ const outfit = Outfit({
 });
 
 const description =
-  "Real estate photography, cinematic walkthrough video, drone photography, Zillow 3D tours and floor plans for agents across Oregon — Portland, Eugene, Salem, Bend, Medford, Roseburg and the Oregon Coast — plus Vancouver, Washington and Sacramento, California. Photos delivered in 24 hours.";
+  "Real estate photography, cinematic walkthrough video, drone photography, and floor plans for agents across Oregon — Portland, Eugene, Salem, Bend, Medford, Roseburg and the Oregon Coast — plus Vancouver, Washington and Sacramento, California. Photos delivered in 24 hours.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.lukashahn.media"),
