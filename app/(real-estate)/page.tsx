@@ -74,7 +74,7 @@ const jsonLd = {
     "@id": "https://www.lukashahn.media/#business",
     name: "Hahn Media",
     description:
-        "Real estate photography, cinematic walkthrough video, drone photography, and floor plans for agents across Oregon, Southwest Washington and the Sacramento area.",
+        "Real estate photography, cinematic walkthrough video, drone photography, Zillow 3D tours and floor plans for agents across Oregon, Southwest Washington and the Sacramento area.",
     url: "https://www.lukashahn.media",
     image: "https://www.lukashahn.media/real-estate/gallery/01.jpg",
     logo: "https://www.lukashahn.media/favicon.svg",
@@ -106,7 +106,7 @@ const jsonLd = {
         { "@type": "AdministrativeArea", name: "Clark County, Washington" },
         { "@type": "AdministrativeArea", name: "Sacramento County, California" },
     ],
-    knowsAbout: ["Real estate photography", "Real estate video", "Drone photography", "Floor plans", "Virtual staging", "Print media"],
+    knowsAbout: ["Real estate photography", "Real estate video", "Drone photography", "Floor plans", "Zillow 3D tours", "Virtual staging", "Print media"],
     hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Real estate media",
@@ -115,7 +115,7 @@ const jsonLd = {
             "Drone / Aerial Photography",
             "Cinematic Walkthrough Video",
             "Social Media Reels",
-            "Floor Plans",
+            "Zillow 3D Tours & Floor Plans",
             "Custom Flyers",
         ].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, serviceType: "Real estate photography and video" } })),
     },
@@ -282,7 +282,7 @@ export default function Home() {
                             "Drone / Aerial Photography",
                             "Cinematic Walkthrough Video",
                             "Social Media Reels",
-                            "Floor Plans",
+                            "Zillow 3D Tours & Floor Plans",
                             "Custom Flyers",
                         ].map((service) => (
                             <div key={service} className="flex items-baseline gap-3">
