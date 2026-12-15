@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     alternates: { canonical: "/privacy" },
 };
 
-const UPDATED = "December 6, 2026";
+const UPDATED = "December 14, 2026";
 
 const sections: { title: string; body: React.ReactNode }[] = [
     {
@@ -15,7 +15,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
         body: (
             <p>
                 Hahn Media (&ldquo;we,&rdquo; &ldquo;us&rdquo;) is a real estate photography and video business run by Lukas Hahn, serving
-                Oregon, Vancouver, Washington and the Sacramento area. This policy explains what information we collect through
+                Oregon, Vancouver, Washington, the Sacramento area and Southern California. This policy explains what information we collect through
                 lukashahn.media, our forms and ads, and when you contact us, and how we use it.
             </p>
         ),

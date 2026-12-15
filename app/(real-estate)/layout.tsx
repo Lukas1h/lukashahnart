@@ -15,11 +15,11 @@ const outfit = Outfit({
 });
 
 const description =
-  "Real estate photography, cinematic walkthrough video, drone photography, and floor plans for agents across Oregon — Portland, Eugene, Salem, Bend, Medford, Roseburg and the Oregon Coast — plus Vancouver, Washington and Sacramento, California. Photos delivered in 24 hours.";
+  "Real estate photography, cinematic walkthrough video, drone photography, and floor plans for agents across Oregon — Portland, Eugene, Salem, Bend, Medford, Roseburg and the Oregon Coast — plus Vancouver, Washington, Sacramento, California and Southern California's Inland Empire (Riverside, San Bernardino, Ontario, Temecula, Palm Springs, Victorville). Photos delivered in 24 hours.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.lukashahn.media"),
-  title: "Real Estate Photography & Video in Oregon, WA & Sacramento | Hahn Media",
+  title: "Real Estate Photography & Video in Oregon, WA & Southern California | Hahn Media",
   description,
   alternates: {
     canonical: "/",
@@ -32,12 +32,12 @@ export const metadata: Metadata = {
     url: "/",
     siteName: "Hahn Media",
     locale: "en_US",
-    title: "Real Estate Photography & Video in Oregon, WA & Sacramento | Hahn Media",
+    title: "Real Estate Photography & Video in Oregon, WA & Southern California | Hahn Media",
     description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Real Estate Photography & Video in Oregon, WA & Sacramento | Hahn Media",
+    title: "Real Estate Photography & Video in Oregon, WA & Southern California | Hahn Media",
     description,
   },
 };

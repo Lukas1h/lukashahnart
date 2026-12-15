@@ -74,7 +74,7 @@ const jsonLd = {
     "@id": "https://www.lukashahn.media/#business",
     name: "Hahn Media",
     description:
-        "Real estate photography, cinematic walkthrough video, drone photography, and floor plans for agents across Oregon, Southwest Washington and the Sacramento area.",
+        "Real estate photography, cinematic walkthrough video, drone photography, and floor plans for agents across Oregon, Southwest Washington, the Sacramento area and Southern California.",
     url: "https://www.lukashahn.media",
     image: "https://www.lukashahn.media/real-estate/gallery/01.jpg",
     logo: "https://www.lukashahn.media/favicon.svg",
@@ -102,9 +102,16 @@ const jsonLd = {
         { "@type": "City", name: "Grants Pass", containedInPlace: { "@type": "State", name: "Oregon" } },
         { "@type": "City", name: "Vancouver", containedInPlace: { "@type": "State", name: "Washington" } },
         { "@type": "City", name: "Sacramento", containedInPlace: { "@type": "State", name: "California" } },
+        { "@type": "City", name: "Riverside", containedInPlace: { "@type": "State", name: "California" } },
+        { "@type": "City", name: "San Bernardino", containedInPlace: { "@type": "State", name: "California" } },
+        { "@type": "City", name: "Ontario", containedInPlace: { "@type": "State", name: "California" } },
+        { "@type": "City", name: "Temecula", containedInPlace: { "@type": "State", name: "California" } },
+        { "@type": "City", name: "Palm Springs", containedInPlace: { "@type": "State", name: "California" } },
+        { "@type": "City", name: "Victorville", containedInPlace: { "@type": "State", name: "California" } },
         { "@type": "AdministrativeArea", name: "Oregon Coast" },
         { "@type": "AdministrativeArea", name: "Clark County, Washington" },
         { "@type": "AdministrativeArea", name: "Sacramento County, California" },
+        { "@type": "AdministrativeArea", name: "Inland Empire, California" },
     ],
     knowsAbout: ["Real estate photography", "Real estate video", "Drone photography", "Floor plans", "Virtual staging", "Print media"],
     hasOfferCatalog: {
@@ -174,7 +181,7 @@ export default function Home() {
             {/* Cinematic headline */}
             <section className="w-full px-4 pt-28 pb-8 text-center md:pt-32">
                 <p className="mb-4 font-outfit text-xs font-medium uppercase tracking-[0.3em] text-[#995000] sm:text-sm md:text-base md:tracking-[0.35em]">
-                    Oregon &middot; Washington &middot; Sacramento
+                    Oregon &middot; Washington &middot; Southern California
                 </p>
                 <h1 className="mx-auto max-w-3xl font-heading text-3xl font-bold leading-[1.15] tracking-tight text-[#181A1C] md:text-5xl">
                     Real Estate Photography &amp; Video
@@ -231,6 +238,13 @@ export default function Home() {
                             { href: "/medford", region: "Southern Oregon", towns: "Medford, Grants Pass, Ashland, Central Point, Klamath Falls" },
                             { href: "/oregon-coast", region: "Oregon Coast", towns: "Lincoln City, Newport, Depoe Bay, Tillamook, Pacific City, Manzanita" },
                             { href: "/sacramento", region: "Sacramento, California", towns: "Sacramento, Roseville, Folsom, Elk Grove, Rocklin, Davis" },
+                            { href: "/inland-empire", region: "Southern California", towns: "Riverside, San Bernardino, Ontario, Rancho Cucamonga, Corona, Temecula, Murrieta, Palm Springs" },
+                            { href: "/riverside", region: "Riverside, California", towns: "Riverside, Corona, Moreno Valley, Jurupa Valley, Eastvale, Norco" },
+                            { href: "/san-bernardino", region: "San Bernardino, California", towns: "San Bernardino, Redlands, Rialto, Colton, Highland, Loma Linda" },
+                            { href: "/ontario", region: "Ontario, California", towns: "Ontario, Rancho Cucamonga, Chino, Chino Hills, Fontana, Upland" },
+                            { href: "/temecula", region: "Temecula, California", towns: "Temecula, Murrieta, Menifee, Lake Elsinore, Hemet, Perris" },
+                            { href: "/palm-springs", region: "Palm Springs & Coachella Valley", towns: "Palm Springs, Palm Desert, Cathedral City, Rancho Mirage, La Quinta, Indio" },
+                            { href: "/victorville", region: "Victorville & High Desert", towns: "Victorville, Apple Valley, Hesperia, Adelanto, Barstow, Phelan" },
                             { href: null, region: "Central Oregon", towns: "Bend, Redmond, Sisters, Sunriver" },
                         ].map(({ href, region, towns }) => (
                             <div key={region} className="border-t border-[#181A1C]/15 pt-6">

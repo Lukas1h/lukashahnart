@@ -3,7 +3,7 @@ import Header from "../Header";
 
 export const metadata: Metadata = {
     title: "Video Portfolio | Hahn Media",
-    description: "Cinematic real estate walkthrough videos by Hahn Media: listings across Oregon, SW Washington and Sacramento.",
+    description: "Cinematic real estate walkthrough videos by Hahn Media: listings across Oregon, SW Washington, Sacramento and Southern California.",
     alternates: { canonical: "/videos" },
 };
 
